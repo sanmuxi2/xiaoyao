@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>道家"自然"准则下老子"守中适度论"与庄子"逍遥无待"的思想辩证</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink-black: #1a1a1a;
+    --ink-dark: #2c2c2c;
+    --ink-gray: #555;
+    --warm-white: #fdfaf5;
+    --paper: #f8f3e8;
+    --vermillion: #c03b2b;
+    --vermillion-light: #e05545;
+    --gold: #8b7355;
+    --gold-light: #b8966e;
+    --jade: #5b7a6b;
+    --jade-light: #7ba08b;
+    --border-subtle: #e0d8c8;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.10);
+    --shadow-lg: 0 8px 48px rgba(0,0,0,0.14);
+    --radius: 12px;
+    --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 17px;
+  }
+
+  body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", "KaiTi", "STKaiti", serif;
+    background: var(--warm-white);
+    color: var(--ink-dark);
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+
+  /* ===== Typography ===== */
+  h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0.04em; }
+  h1 { font-size: 2.6rem; line-height: 1.35; }
+  h2 { font-size: 1.9rem; margin-bottom: 1.2rem; }
+  h3 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+
+  p { margin-bottom: 1rem; text-align: justify; }
+
+  em { font-style: italic; color: var(--vermillion); }
+
+  blockquote {
+    border-left: 4px solid var(--vermillion);
+    margin: 1.8rem 0;
+    padding: 1rem 1.8rem;
+    background: rgba(192, 59, 43, 0.04);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-style: italic;
+    color: var(--ink-gray);
+  }
+
+  /* ===== Nav ===== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(253, 250, 245, 0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.6rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: var(--transition);
+  }
+  .nav.scrolled { box-shadow: var(--shadow-sm); }
+  .nav-title {
+    font-size: 0.95rem; font-weight: 700; color: var(--ink-dark);
+    max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+  .nav-links a {
+    text-decoration: none; color: var(--ink-gray); font-size: 0.88rem;
+    transition: color 0.2s; white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--vermillion); }
+
+  /* ===== Hero ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    background: linear-gradient(175deg, #fdfaf5 0%, #f4ece0 30%, #ede3d2 70%, #f8f3e8 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; top: -60%; left: -30%;
+    width: 160%; height: 160%;
+    background:
+      radial-gradient(ellipse at 25% 35%, rgba(139,115,85,0.08) 0%, transparent 58%),
+      radial-gradient(ellipse at 72% 28%, rgba(192,59,43,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse at 55% 65%, rgba(91,122,107,0.07) 0%, transparent 50%);
+    pointer-events: none;
+    animation: heroBgFloat 18s ease-in-out infinite;
+  }
+  @keyframes heroBgFloat {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(1.5%, -1%) rotate(0.4deg); }
+    66% { transform: translate(-1%, 1.5%) rotate(-0.3deg); }
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 880px; }
+  .hero-badge {
+    display: inline-block;
+    padding: 0.35rem 1.2rem; border: 1px solid var(--gold);
+    border-radius: 100px; font-size: 0.85rem; color: var(--gold);
+    letter-spacing: 0.12em; margin-bottom: 2rem;
+  }
+  .hero h1 {
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--ink-black) 0%, var(--vermillion) 55%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-size: 1.15rem; color: var(--ink-gray); margin-bottom: 3rem; line-height: 1.8;
+  }
+  .hero-scroll-hint {
+    position: absolute; bottom: 2.5rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: var(--gold); font-size: 0.8rem; letter-spacing: 0.1em;
+    animation: bounceDown 2s ease-in-out infinite;
+  }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+  .hero-scroll-hint span { font-size: 1.3rem; }
+
+  /* ===== Sections ===== */
+  .section {
+    max-width: 820px; margin: 0 auto; padding: 4.5rem 2rem;
+  }
+  .section + .section { border-top: 1px solid var(--border-subtle); }
+
+  .section-header { text-align: center; margin-bottom: 2.5rem; }
+  .section-num {
+    display: inline-block; font-size: 0.8rem; letter-spacing: 0.2em;
+    color: var(--vermillion); margin-bottom: 0.5rem;
+    padding: 0.2rem 1rem; border: 1px solid rgba(192,59,43,0.25); border-radius: 100px;
+  }
+  .section-header h2 { color: var(--ink-black); }
+
+  /* ===== Definition Card ===== */
+  .def-card {
+    background: white; border-radius: var(--radius); padding: 2.2rem 2rem;
+    box-shadow: var(--shadow-md); margin: 2rem 0;
+    border: 1px solid var(--border-subtle);
+  }
+  .def-card h3 { color: var(--vermillion); margin-bottom: 0.8rem; }
+  .def-card .chinese {
+    font-size: 2.2rem; text-align: center; margin: 1.2rem 0;
+    color: var(--ink-black); letter-spacing: 0.15em;
+  }
+
+  /* ===== Two Column Comparison ===== */
+  .compare-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    margin: 2rem 0;
+  }
+  @media (max-width: 700px) { .compare-grid { grid-template-columns: 1fr; } }
+
+  .compare-card {
+    background: white; border-radius: var(--radius); padding: 2rem 1.8rem;
+    box-shadow: var(--shadow-md); border: 1px solid var(--border-subtle);
+    transition: var(--transition);
+  }
+  .compare-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .compare-card.laozi { border-top: 4px solid var(--gold); }
+  .compare-card.zhuangzi { border-top: 4px solid var(--jade); }
+  .compare-card h3 { text-align: center; font-size: 1.5rem; margin-bottom: 1rem; }
+  .compare-card.laozi h3 { color: var(--gold); }
+  .compare-card.zhuangzi h3 { color: var(--jade); }
+  .compare-card .subtitle {
+    text-align: center; font-size: 0.9rem; color: var(--ink-gray);
+    margin-bottom: 1.5rem; padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--border-subtle);
+  }
+  .compare-card ul { list-style: none; padding: 0; }
+  .compare-card ul li {
+    padding: 0.55rem 0; padding-left: 1.5rem; position: relative;
+    border-bottom: 1px dotted var(--border-subtle);
+  }
+  .compare-card ul li::before {
+    content: ""; position: absolute; left: 0; top: 1rem;
+    width: 6px; height: 6px; border-radius: 50%;
+  }
+  .compare-card.laozi ul li::before { background: var(--gold); }
+  .compare-card.zhuangzi ul li::before { background: var(--jade); }
+  .compare-card ul li:last-child { border-bottom: none; }
+
+  /* ===== Key Points ===== */
+  .point-list { list-style: none; padding: 0; }
+  .point-list li {
+    background: white; border-radius: var(--radius); padding: 1.5rem 1.8rem;
+    margin-bottom: 1.2rem; box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-subtle);
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    transition: var(--transition);
+  }
+  .point-list li:hover { box-shadow: var(--shadow-md); transform: translateX(4px); }
+  .point-num {
+    flex-shrink: 0; width: 42px; height: 42px;
+    background: var(--vermillion); color: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem;
+  }
+  .point-list li h4 { margin-bottom: 0.3rem; color: var(--ink-black); }
+
+  /* ===== Comparison Table ===== */
+  .comp-table {
+    width: 100%; border-collapse: collapse; margin: 2rem 0;
+    background: white; border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .comp-table thead th {
+    background: var(--ink-dark); color: var(--warm-white);
+    padding: 1rem 1.5rem; font-weight: 600; text-align: center;
+  }
+  .comp-table thead th:first-child { background: var(--ink-black); }
+  .comp-table thead th:nth-child(2) { background: var(--gold); }
+  .comp-table thead th:nth-child(3) { background: var(--jade); }
+  .comp-table td {
+    padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-subtle);
+    text-align: center;
+  }
+  .comp-table tbody tr:hover { background: rgba(139,115,85,0.04); }
+  .comp-table .dim-label {
+    font-weight: 700; color: var(--ink-black); text-align: left;
+  }
+
+  /* ===== Quote Block ===== */
+  .quote-block {
+    text-align: center; padding: 2.5rem 2rem; margin: 2.5rem 0;
+    position: relative;
+  }
+  .quote-block .quote-mark {
+    font-size: 5rem; line-height: 0; color: rgba(192,59,43,0.15);
+    font-family: Georgia, serif;
+  }
+  .quote-block p {
+    font-size: 1.25rem; line-height: 2; margin: 1rem 0;
+    color: var(--ink-dark);
+  }
+  .quote-block .quote-src {
+    font-size: 0.9rem; color: var(--vermillion); letter-spacing: 0.08em;
+  }
+
+  /* ===== Reasons Section ===== */
+  .reason-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; margin: 2rem 0;
+  }
+  @media (max-width: 700px) { .reason-cards { grid-template-columns: 1fr; } }
+  .reason-card {
+    background: white; border-radius: var(--radius); padding: 2rem;
+    box-shadow: var(--shadow-md); text-align: center;
+    border: 1px solid var(--border-subtle);
+  }
+  .reason-card .era {
+    font-size: 0.85rem; letter-spacing: 0.12em; color: var(--vermillion);
+    margin-bottom: 0.8rem;
+  }
+  .reason-card h3 { margin-bottom: 1rem; }
+
+  /* ===== Conclusion ===== */
+  .conclusion {
+    background: linear-gradient(135deg, rgba(192,59,43,0.04) 0%, rgba(139,115,85,0.05) 50%, rgba(91,122,107,0.04) 100%);
+    border-radius: var(--radius); padding: 2.5rem; text-align: center;
+    border: 2px solid var(--border-subtle);
+  }
+  .conclusion h2 { color: var(--vermillion); }
+  .conclusion .big-char {
+    font-size: 3rem; color: var(--ink-black); margin: 1rem 0;
+    letter-spacing: 0.5em;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center; padding: 3rem 2rem; color: var(--ink-gray);
+    font-size: 0.85rem; border-top: 1px solid var(--border-subtle);
+  }
+
+  /* ===== Scroll Reveal ===== */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== Ink Wash Decoration ===== */
+  .ink-blot {
+    position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
+    filter: blur(60px); opacity: 0.06;
+  }
+  .ink-blot.ink-1 {
+    width: 280px; height: 280px; background: var(--ink-black);
+    top: 15%; right: -80px;
+  }
+  .ink-blot.ink-2 {
+    width: 200px; height: 200px; background: var(--vermillion);
+    bottom: 10%; left: -60px;
+  }
+
+  /* ===== Divider ===== */
+  .ink-divider {
+    text-align: center; color: rgba(192,59,43,0.25); font-size: 1.5rem;
+    letter-spacing: 0.6em; margin: 1rem 0;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 600px) {
+    html { font-size: 15px; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.5rem; }
+    .section { padding: 3rem 1.2rem; }
+    .nav { padding: 0.5rem 1rem; }
+    .nav-links { gap: 0.8rem; }
+    .nav-links a { font-size: 0.78rem; }
+    .comp-table { font-size: 0.82rem; }
+    .comp-table td, .comp-table th { padding: 0.6rem 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Nav ===== -->
+<nav class="nav" id="nav">
+  <span class="nav-title">道家"自然" · 老子与庄子思想辩证</span>
+  <ul class="nav-links">
+    <li><a href="#ziran">自然</a></li>
+    <li><a href="#laozi">老子</a></li>
+    <li><a href="#zhuangzi">庄子</a></li>
+    <li><a href="#compare">比较</a></li>
+    <li><a href="#reason">原因</a></li>
+    <li><a href="#conclusion">总结</a></li>
+  </ul>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="hero-content reveal">
+    <span class="hero-badge">道家哲学 · 思想研究</span>
+    <h1>道家"自然"准则下<br>老子"守中适度论"与<br>庄子"逍遥无待"的思想辩证</h1>
+    <p class="hero-subtitle">
+      "人法地，地法天，天法道，<strong>道法自然</strong>。"<br>
+      从"自然"出发，一位阐释现世的修身智慧，<br>一位阐释精神的汪洋宽广。
+    </p>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>↓</span> 向下阅读
+  </div>
+  <div class="ink-blot ink-1"></div>
+  <div class="ink-blot ink-2"></div>
+</header>
+
+<!-- ===== 一、"自然"是什么 ===== -->
+<section class="section" id="ziran">
+  <div class="section-header reveal">
+    <span class="section-num">壹</span>
+    <h2>何为道家之"自然"</h2>
+    <p>道家的最高准则，万物依其本性而存在的本真状态</p>
+  </div>
+
+  <div class="def-card reveal">
+    <h3>"自然"的词义结构</h3>
+    <p>丁四新在《庄子思想的三大本原及其自然之义》中指出，"自然"从词义上看，其结构是<strong>主谓兼语式</strong>，同时具有自然而然、非由某个主宰者使之然的深层含意，意思是<strong>"自己如此"</strong>。</p>
+    <div class="chinese">自 然</div>
+    <p style="text-align:center;color:var(--ink-gray)">非指外在于人的"自然界"，而是指"自己如此""本来如是""无为而成"的存在状态与运行法则。</p>
+  </div>
+
+  <div class="reveal">
+    <div class="quote-block">
+      <div class="quote-mark">"</div>
+      <p>道法自然 —— 宇宙万物的生成、变化皆是其本性的自发流露，<br>不受任何外在意志的强制干预。</p>
+      <span class="quote-src">——《道德经》第二十五章</span>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <h3>"自然"的两层意涵</h3>
+    <ul class="point-list">
+      <li>
+        <span class="point-num">1</span>
+        <div>
+          <h4>客观规律性</h4>
+          <p>万物依其本性而存在、发展的必然趋势。如庖丁解牛，"依乎天理"，便是庄子自然的体现。</p>
+        </div>
+      </li>
+      <li>
+        <span class="point-num">2</span>
+        <div>
+          <h4>价值上的自然</h4>
+          <p>人应当遵循这一趋势而生活，摒弃违背本性的"妄为"。庄子将"自然"与"天"紧密相连，视"天"为"自然"的代名词。</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 二、老子"守中适度论" ===== -->
+<section class="section" id="laozi">
+  <div class="section-header reveal">
+    <span class="section-num">贰</span>
+    <h2>老子 · 守中适度论</h2>
+    <p>在现实世界中持守虚静、节制欲望、平衡矛盾的入世智慧</p>
+  </div>
+
+  <div class="reveal">
+    <blockquote>
+      "祸莫大于不知足，咎莫大于欲得。故知足之足，恒足矣。" ——《道德经》第四十六章<br><br>
+      "持而盈之，不如其已；揣而锐之，不可长保。金玉满堂，莫之能守；富贵而骄，自遗其咎。功遂身退，天之道也。" ——《道德经》第九章
+    </blockquote>
+  </div>
+
+  <div class="reveal">
+    <h3>三个核心维度</h3>
+    <ul class="point-list">
+      <li>
+        <span class="point-num">①</span>
+        <div>
+          <h4>知止知足，节制欲望</h4>
+          <p>"知足不辱，知止不殆"——过度追逐必招祸患，懂得满足与停止，是持守长久的根本智慧。这是洞察"物极必反"规律后的主动规避。</p>
+        </div>
+      </li>
+      <li>
+        <span class="point-num">②</span>
+        <div>
+          <h4>戒盈防满，守柔处下</h4>
+          <p>"物壮则老"——强盛至极就会衰亡。老子推崇水"利万物而不争"的品格，以柔弱、处下的方式，反而能接近"道"的力量。</p>
+        </div>
+      </li>
+      <li>
+        <span class="point-num">③</span>
+        <div>
+          <h4>去甚去奢，守中无为</h4>
+          <p>去除极端、奢侈、过度的行为。"守中"即持守中道，"无为"不是不为，而是不妄为、不过度干预，顺应事物自身的趋势去行动。</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="reveal" style="margin-top:2rem">
+    <p><strong>"守中"之"中"</strong>，并非儒家"中庸"的不偏不倚，而是<em>虚静无为、动态平衡</em>。老子的实践，是在世俗框架内的调整与平衡，是顺应现实、适度而为的自然之道。</p>
+  </div>
+</section>
+
+<!-- ===== 三、庄子"逍遥无待论" ===== -->
+<section class="section" id="zhuangzi">
+  <div class="section-header reveal">
+    <span class="section-num">叁</span>
+    <h2>庄子 · 逍遥无待论</h2>
+    <p>超越现实世界，追求精神绝对自由与独立自在的出世间境界</p>
+  </div>
+
+  <div class="reveal">
+    <blockquote>
+      "若夫乘天地之正，而御六气之辩，以游无穷者，彼且恶乎待哉？" ——《逍遥游》
+    </blockquote>
+  </div>
+
+  <div class="reveal">
+    <h3>"有待"与"无待"</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0">
+      <div class="def-card" style="margin:0;text-align:center;border-left:4px solid #c0392b">
+        <h4 style="color:#c0392b">有待</h4>
+        <p style="color:var(--ink-gray)">对外在条件的依赖<br>如鲲鹏需待风、列子需御风<br>使人陷入束缚</p>
+      </div>
+      <div class="def-card" style="margin:0;text-align:center;border-left:4px solid var(--jade)">
+        <h4 style="color:var(--jade)">无待</h4>
+        <p style="color:var(--ink-gray)">超越一切依赖<br>精神的绝对自主<br>"乘天地之正，以游无穷"</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <h3>四个核心维度</h3>
+    <ul class="point-list">
+      <li>
+        <span class="point-num">①</span>
+        <div>
+          <h4>心斋 —— 虚而待物</h4>
+          <p>心灵虚静，排除感官与心智的干扰，以体悟大道。使心灵空明，方能容纳万物。</p>
+        </div>
+      </li>
+      <li>
+        <span class="point-num">②</span>
+        <div>
+          <h4>坐忘 —— 离形去知</h4>
+          <p>"堕肢体，黜聪明，离形去知，同于大通"——破除形体束缚、心智执念，实现"吾丧我"、物我两忘，与道合一。</p>
+        </div>
+      </li>
+      <li>
+        <span class="point-num">③</span>
+        <div>
+          <h4>"无情""任情""安情"</h4>
+          <p>陈鼓应阐释庄子的三层意涵：<strong>无情</strong>——"不以好恶内伤其身"；<strong>任情</strong>——顺任人性的自然发用；<strong>安情</strong>——安顿生命的本真状态。</p>
+        </div>
+      </li>
+      <li>
+        <span class="point-num">④</span>
+        <div>
+          <h4>逍遥 —— 终极精神境界</h4>
+          <p>以鲲鹏展翅的意象，展现生命力量的积累与超越，追求"游乎四海之外"的绝对自由。</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="reveal" style="margin-top:2rem">
+    <p>庄子的实践，是脱离世俗框架的<em>超越与解脱</em>，否定世俗价值，追求精神层面的自由之道。</p>
+  </div>
+</section>
+
+<!-- ===== 四、二者比较 ===== -->
+<section class="section" id="compare">
+  <div class="section-header reveal">
+    <span class="section-num">肆</span>
+    <h2>老子与庄子 · 异同辩证</h2>
+    <p>皆以"自然"为本，却走向了不同的人生哲学路径</p>
+  </div>
+
+  <!-- "同" -->
+  <div class="reveal">
+    <h3 style="text-align:center;color:var(--vermillion)">同 —— 皆以"自然"为最高准则</h3>
+    <div style="text-align:center;max-width:600px;margin:1.5rem auto">
+      <p>老子的"知止""去甚"是对"自然"法则的遵循；</p>
+      <p>庄子的"无待""逍遥"同样是对"自然"本性的回归；</p>
+      <p>庄子的"道"与老子的"道"一脉相承；</p>
+      <p>二者都<strong>反对人为的造作与强求</strong>，主张顺应万物的本然状态。</p>
+    </div>
+  </div>
+
+  <div class="ink-divider reveal">◆ ◆ ◆</div>
+
+  <!-- "异" - Comparison Cards -->
+  <div class="compare-grid reveal">
+    <div class="compare-card laozi">
+      <h3>老 子</h3>
+      <p class="subtitle">守中适度论 · 入世实践</p>
+      <ul>
+        <li>关注如何在现实世界中"守中适度"</li>
+        <li>方法论：<strong>实践性与入世性</strong></li>
+        <li>路径：守虚静 · 知止足 · 守柔处下</li>
+        <li>在世俗框架内的<strong>调整与平衡</strong></li>
+        <li>"知止不殆"——适可而止</li>
+        <li>"去甚去奢"——节制欲望</li>
+        <li>"守柔处下"——以柔克刚</li>
+        <li>牟宗三评："实有形态"之道</li>
+      </ul>
+    </div>
+    <div class="compare-card zhuangzi">
+      <h3>庄 子</h3>
+      <p class="subtitle">逍遥无待论 · 精神超越</p>
+      <ul>
+        <li>追求如何超越现实世界而"逍遥无待"</li>
+        <li>方法论：<strong>超越性与出世性</strong></li>
+        <li>路径：破执念 · 心斋坐忘 · 体道合一</li>
+        <li>脱离世俗框架的<strong>超越与解脱</strong></li>
+        <li>"恶乎待哉"——无待逍遥</li>
+        <li>"心斋坐忘"——精神修养</li>
+        <li>"乘天地之正"——精神境界</li>
+        <li>牟宗三评："境界形态"之道</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Comparison Table -->
+  <div class="reveal" style="overflow-x:auto;">
+    <h3 style="text-align:center;margin-top:3rem">多维对比一览</h3>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>比较维度</th>
+          <th>老子 · 守中适度</th>
+          <th>庄子 · 逍遥无待</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="dim-label">核心概念</td>
+          <td>守中、知止、无为</td>
+          <td>无待、心斋、坐忘</td>
+        </tr>
+        <tr>
+          <td class="dim-label">价值取向</td>
+          <td>入世 —— 在现实中修身</td>
+          <td>出世 —— 超越现实束缚</td>
+        </tr>
+        <tr>
+          <td class="dim-label">实践路径</td>
+          <td>节制欲望、持守中道</td>
+          <td>精神修养、破除执念</td>
+        </tr>
+        <tr>
+          <td class="dim-label">对待"极"</td>
+          <td>反对极端，持守中道</td>
+          <td>追求极致的自由</td>
+        </tr>
+        <tr>
+          <td class="dim-label">道的形态</td>
+          <td>实有形态（牟宗三语）</td>
+          <td>境界形态（牟宗三语）</td>
+        </tr>
+        <tr>
+          <td class="dim-label">与"自然"关系</td>
+          <td>遵循自然法则，适可而止</td>
+          <td>回归自然本性，精神解放</td>
+        </tr>
+        <tr>
+          <td class="dim-label">对世俗态度</td>
+          <td>在世俗内调和平衡</td>
+          <td>否定世俗价值，超脱</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 五、原因探析 ===== -->
+<section class="section" id="reason">
+  <div class="section-header reveal">
+    <span class="section-num">伍</span>
+    <h2>思想差异的历史原因探析</h2>
+    <p>时代背景塑造了两位哲人对"道"的不同诠释方向</p>
+  </div>
+
+  <div class="reason-cards reveal">
+    <div class="reason-card" style="border-top:4px solid var(--gold)">
+      <span class="era">春秋末期</span>
+      <h3 style="color:var(--gold)">老 子</h3>
+      <p>身处春秋末期，目睹社会分裂、民生疾苦，其思想带有强烈的<strong>社会关怀与现实指向</strong>。</p>
+      <p style="margin-top:0.8rem">天地万物皆处于动态平衡之中——"反者，道之动"。过度则衰、过刚则折，唯有"守中"，才能避免极端、维系稳定。</p>
+      <p style="margin-top:0.8rem;color:var(--vermillion)">这是礼乐制度<strong>"枯而不死"</strong>的状态反映。</p>
+    </div>
+    <div class="reason-card" style="border-top:4px solid var(--jade)">
+      <span class="era">战国中期</span>
+      <h3 style="color:var(--jade)">庄 子</h3>
+      <p>身处战国中期，对乱世<strong>彻底失望</strong>，认为世俗社会的一切皆为桎梏。</p>
+      <p style="margin-top:0.8rem">唯有脱离世俗束缚，才能实现精神自由。世间已无药可救，不如逍遥远游，在精神世界中寻找真正的自由。</p>
+      <p style="margin-top:0.8rem;color:var(--vermillion)">这是礼乐制度<strong>完全崩坏</strong>的结果。</p>
+    </div>
+  </div>
+
+  <div class="reveal" style="text-align:center;margin-top:2rem">
+    <p>时移世易，道不变。两位哲人从不同角度诠释了"自然"的深意 ——<br>
+    <strong>一位教我们如何在现实中安身立命，一位带我们在精神中自由翱翔。</strong></p>
+  </div>
+</section>
+
+<!-- ===== 六、总结 ===== -->
+<section class="section" id="conclusion">
+  <div class="section-header reveal">
+    <span class="section-num">陆</span>
+    <h2>总结</h2>
+  </div>
+
+  <div class="conclusion reveal">
+    <div class="big-char">道</div>
+    <p style="font-size:1.1rem;line-height:2;margin-bottom:1.5rem">
+      老子和庄子，从<strong>"自然"</strong>出发 ——<br>
+      一位阐释着<em>现世的修身智慧</em>，一位阐释着<em>精神的汪洋宽广</em>。<br>
+      他们都遵循了"道"的最高准则。
+    </p>
+    <p>
+      老子的"守中适度"与庄子的"逍遥无待"，<br>
+      看似一"有所待"、一"无所待"，相互矛盾，<br>
+      实则<strong>同归于"自然"</strong>这一最高准则之下 ——<br>
+      一者为入世的自然，一者为出世的自然；<br>
+      一者是现实的平衡之道，一者是精神的超越之道。
+    </p>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <p>道家"自然"准则下老子"守中适度论"与庄子"逍遥无待"的思想辩证</p>
+  <p style="margin-top:0.5rem">"道法自然" ——《道德经》第二十五章</p>
+</footer>
+
+<!-- ===== Scripts ===== -->
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Trigger initial visible elements
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) el.classList.add('visible');
+    });
+  });
+</script>
+
+</body>
+</html>
